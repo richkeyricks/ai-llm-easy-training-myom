@@ -13,11 +13,13 @@ HTML="""<!doctype html><html><head><meta charset=utf-8><title>MYOM Make Your Own
 h1{color:#ffd700}textarea,input{width:100%;background:#141b24;color:#fff;border:1px solid #334;border-radius:8px;padding:10px}
 button{background:#ffd700;border:0;padding:12px 22px;border-radius:8px;font-weight:700;cursor:pointer}
 .card{background:#111922;border:1px solid #26303c;border-radius:12px;padding:18px;margin:18px 0}small{color:#9fb3c8}</style></head><body>
-<h1>MYOM: Make Your Own AI Model</h1><p>Teach it from your books. Ask it with citations. Export it as yours.</p>
+<h1>MYOM Player: Make Your Own AI Model</h1><p>CPU first, RAM 4-8 GB stable. GPU optional, lifts the ceiling. Teach, test, tune, export.</p>
+<div class=card><h2>Custom Player</h2><p><b>Bundled model:</b> Qwen3-0.6B Q4 for RAM 4 GB, Qwen3-4B Q4 for RAM 8 GB, bigger when your GPU allows.</p>
+<form method=post action=/ask><input name=q placeholder="Test your model now, ask anything from your taught books" required><br><br><button>Play / Test</button></form></div>
 <div class=card><h2>1. Teach</h2><form method=post action=/teach><input name=source placeholder="Book or file name" required>
 <textarea name=text rows=8 placeholder="Paste book, dissertation, or article text here" required></textarea><br><br><button>Teach MYOM</button></form></div>
 <div class=card><h2>2. Ask</h2><form method=post action=/ask><input name=q placeholder="Ask your model" required><br><br><button>Ask</button></form><div id=ans>__ANS__</div></div>
-<div class=card><h2>3. Build your model</h2><form method=post action=/build><button>Build LoRA dataset + Ollama Modelfile</button></form>
+<div class=card><h2>3. Tuning and export your model</h2><p>LoRA tuning exists: build dataset here, train with train_lora.py, pause and resume from checkpoint, export GGUF for Ollama.</p><form method=post action=/build><button>Build LoRA dataset + Ollama Modelfile</button></form>
 <p><small>Then train: pip install torch transformers peft datasets accelerate, run train_lora.py. Or run the Modelfile with Ollama today.</small></p></div>
 <div class=card><h2>4. Hardware simulator</h2><form method=post action=/sim>
 RAM GB <input name=ram value=16> VRAM GB <input name=vram value=0> Model B <input name=model value=3> Tokens <input name=tokens value=5000000>

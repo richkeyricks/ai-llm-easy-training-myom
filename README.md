@@ -97,6 +97,94 @@ Yes, in stages. RAG works today on CPU. LoRA needs modest VRAM or patience. The 
 **Can I teach it from my books and PDFs?**
 Yes. Facts enter cited RAG, style enters LoRA. Check the license of every book and model.
 
+
+## CPU first, GPU optional: the whole point
+
+MYOM is not built for people who already own a big GPU. It is built for the ordinary laptop: **CPU first, small RAM first, stable first**. RAM 4 GB starts with Qwen3-0.6B Q4 at about 523 MB. RAM 8 GB starts with Qwen3-4B Q4 at about 2.5 GB. If your PC has a GPU, MYOM lifts the ceiling: bigger models, QLoRA tuning, faster training. If it does not, you still teach, ask, test, and export today.
+
+```mermaid
+flowchart TB
+  subgraph PC["Your PC, CPU first"]
+    RAM["RAM 4-8 GB"] --> PRESET["Preset lock: model, context, threads"]
+    CPU["CPU inference GGUF"] --> PLAYER["Custom Player: test chat now"]
+    GPU["GPU optional"] -. lifts ceiling .-> BIG["Bigger model + QLoRA tuning"]
+  end
+  BOOK["Books PDFs web dissertation"] --> TEACH["Teach: parse chunk embed index"]
+  TEACH --> RAG["RAG cited answers"]
+  RAG --> PLAYER
+  TEACH --> DATA["LoRA dataset"]
+  DATA --> TUNE["Tuning pause resume checkpoint"]
+  TUNE --> EXPORT["Export GGUF + Ollama Modelfile"]
+  SIM["Simulator verdict green yellow red"] --> PRESET
+  SIM --> TUNE
+  PLAYER --> TEST["Before after test score"]
+  EXPORT --> TEST
+```
+
+```mermaid
+sequenceDiagram
+  participant U as User
+  participant S as Simulator
+  participant P as Player
+  participant T as Teach RAG
+  participant L as LoRA Tuning
+  U->>S: RAM VRAM model tokens
+  S-->>U: verdict + honest time
+  U->>P: test bundled small model
+  U->>T: upload book PDF
+  T-->>P: cited knowledge
+  U->>L: tune style specialization
+  L-->>U: checkpoint pause resume
+  L-->>P: exported GGUF model
+```
+
+## The physics and the math, honestly
+
+A model is not magic. It is weights, memory bandwidth, and arithmetic.
+
+$$Weights_{Q4} \approx Parameters \times 0.5\ bytes$$
+
+$$KV_{cache} = 2 \times Layers \times KVheads \times Headdim \times Context \times Bytes$$
+
+$$RAM_{needed} = Weights + KV_{cache} + Runtime + Safety\ margin$$
+
+$$Tokens/sec \approx \frac{Memory\ bandwidth}{Bytes\ read\ per\ token}$$
+
+$$Training\ time = \frac{Tokens \times Epochs}{Throughput}$$
+
+$$LoRA:\ W' = W + \frac{\alpha}{r} BA,\quad r \ll d$$
+
+That is why context is locked small on RAM 4 GB, why Q4_K_M is the default, why facts live in cited RAG instead of forced memorization, and why tuning trains a small adapter instead of the whole giant model. Physics first, marketing second.
+
+## Feature comparison
+
+| Feature | MYOM | AnythingLLM | LM Studio |
+|---|---|---|---|
+| Custom player, test model in app | Yes | Chat workspace | Yes |
+| Teach from books PDF web, cited | Yes | Yes | Limited |
+| Hardware simulator verdict before download | Yes | No | No |
+| LoRA QLoRA tuning pause resume | Yes | No | No |
+| Export your taught model GGUF Ollama | Yes | No | Run only |
+| CPU small RAM preset 4-8 GB | Yes | Partial | Partial |
+| Indonesian beginner wizard | Yes | No | No |
+| Bigger model when GPU exists | Yes | Yes | Yes |
+
+## Tuning: yes, and here is the honest boundary
+
+Tuning exists in `train_lora.py` and the app builds the dataset in one click. CPU tuning is realistic only for very small models and curated data, hours, pause and resume from checkpoint. QLoRA becomes comfortable with a small GPU. MYOM says this before you start, in the simulator, not after your laptop freezes.
+
+## Repository map
+
+```text
+app.py                 Custom player + teach + ask + build + simulator UI
+myom_app/rag.py        Cited knowledge engine
+myom_app/dataset.py    LoRA dataset + Ollama Modelfile builder
+simulator/             Hardware verdict and honest time
+train_lora.py          Real LoRA fine-tuning, checkpoint resume
+docs/ guides/ data/    Architecture, quick start, model catalog
+assets/                Banner, logo, star appeal images
+```
+
 ## Ecosystem and source
 
 Built by **T. Ricky Husny (RichKeyRick)**, https://richkeyrick.com, part of the RichKeyRick ecosystem alongside Teknologi Viral. Original work, MIT license, keep attribution and link back when you reuse it.
