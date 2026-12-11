@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: MYOM Make Your Own AI Model LLM Easy Training
+authors:
+  - family-names: Husny
+    given-names: T. Ricky
+    alias: RichKeyRick
+    website: https://richkeyrick.com
+url: https://github.com/richkeyricks/ai-llm-easy-training-myom
+license: MIT

@@ -1,0 +1,1 @@
+{"models":[{"name":"Qwen small","license":"Apache-2.0"},{"name":"Gemma small","license":"Apache-2.0"},{"name":"Phi-4","license":"MIT"},{"name":"SmolLM3","license":"Apache-2.0"}],"warning":"Always check the model license before training or publishing derivatives."}
