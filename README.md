@@ -204,3 +204,5 @@ Built by **T. Ricky Husny (RichKeyRick)**, https://richkeyrick.com, part of the 
 <a href="https://github.com/richkeyricks/ai-llm-easy-training-myom"><img src="https://img.shields.io/badge/STAR_THIS_REPO-FFD700?style=for-the-badge&logo=github&logoColor=black" alt="Star"></a>
 <a href="https://github.com/richkeyricks"><img src="https://img.shields.io/badge/FOLLOW_RichKeyRick-00C2FF?style=for-the-badge&logo=github&logoColor=black" alt="Follow"></a>
 </p>
+
+Copyright T. Ricky Husny (RichKeyRick).
