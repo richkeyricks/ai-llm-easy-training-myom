@@ -38,6 +38,17 @@
 
 This research took a very long time: comparing training methods, memory math, licenses, and real hardware limits, so an ordinary person with an ordinary PC is not sold a fantasy. If MYOM helps you build your own model, **please be generous: follow RichKeyRick and give this repository a star**.
 
+## Run the app in one minute
+
+```bash
+git clone https://github.com/richkeyricks/ai-llm-easy-training-myom
+cd ai-llm-easy-training-myom
+python3 app.py
+# open http://127.0.0.1:8765
+```
+
+Teach it from your books, dissertations, PDFs, and articles. Ask it and get cited answers. Build the LoRA dataset and Ollama Modelfile with one click, then train a small open model with `train_lora.py` or run it in Ollama today. The simulator is one feature inside the app, not the app itself.
+
 ## The honest physics
 
 Training a 7B model from scratch on a high-end GPU takes years. Personalizing a small open model takes hours to weeks, and that is the real door. Facts go into cited RAG, because fine-tuning facts raises hallucination. Style and specialization go into LoRA.
