@@ -49,6 +49,16 @@ python3 app.py
 
 Teach it from your books, dissertations, PDFs, and articles. Ask it and get cited answers. Build the LoRA dataset and Ollama Modelfile with one click, then train a small open model with `train_lora.py` or run it in Ollama today. The simulator is one feature inside the app, not the app itself.
 
+## Light and stable start: 4 to 8 GB RAM
+
+| Your RAM | Start model | Q4 size | Path |
+|---|---|---|---|
+| 4 GB | 0.8B small model | about 0.6 GB | RAG cited answers on CPU, stable |
+| 8 GB | 1.5B to 3B small model | about 1.1 to 2 GB | RAG plus LoRA dataset, train in stages |
+| 16 GB | 3B to 8B | about 2 to 5 GB | RAG plus LoRA with modest GPU |
+
+MYOM defaults to the light path. No giant download, no crash, teach today on an ordinary laptop.
+
 ## The honest physics
 
 Training a 7B model from scratch on a high-end GPU takes years. Personalizing a small open model takes hours to weeks, and that is the real door. Facts go into cited RAG, because fine-tuning facts raises hallucination. Style and specialization go into LoRA.
