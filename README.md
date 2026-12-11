@@ -38,6 +38,13 @@
 
 This research took a very long time: comparing training methods, memory math, licenses, and real hardware limits, so an ordinary person with an ordinary PC is not sold a fantasy. If MYOM helps you build your own model, **please be generous: follow RichKeyRick and give this repository a star**.
 
+## Install tutorials for beginners
+
+- Windows installer and portable, step by step in Indonesian: [guides/install-windows-awam.md](guides/install-windows-awam.md)
+- CLI one line with uvx, localhost in your browser: [guides/install-cli-awam.md](guides/install-cli-awam.md)
+
+MYOM is the project. Richkeyrick AI LLM is the bundled model, fine tuned and rebuilt from clean license open weights with honest attribution. Richkeyrick AI Studio is the player and fine tuning studio, CPU and small RAM first, GPU lifts the ceiling.
+
 ## Run the app in one minute
 
 ```bash
